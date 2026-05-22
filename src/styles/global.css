@@ -35,3 +35,14 @@ html {
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-s);
 }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}

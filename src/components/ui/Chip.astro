@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  active?: boolean;
+}
+
+const {
+  label,
+  active = false,
+} = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold leading-5 transition-colors",
+    active
+  ? "bg-sky-950 text-white hover:bg-sky-900"
+  : "bg-white text-sky-950 outline outline-1 outline-sky-950 hover:bg-sky-50"
+  ]}
+>
+  {label}
+</span>

@@ -1,26 +1,30 @@
 ---
-// Route: /system-maps
+// Route: /data-catalog
+
 import MainLayout from "../layouts/MainLayout.astro";
+import PageIntro from "../components/layout/PageIntro.astro";
 import Section from "../components/layout/Section.astro";
 import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
 ---
 
 <MainLayout
-  title="System Maps | COHHIO YHSI Report"
-  description="System map workspace for youth homelessness pathways, touchpoints, and data-supported service flow analysis."
+  title="Data Catalog | COHHIO YHSI Report"
+  description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
 >
-  <Section
-    eyebrow="System Maps"
+  <PageIntro
+    eyebrow="Resources"
     title="System Maps"
-    description="Visual and narrative models of youth homelessness pathways, from access points through housing outcomes."
-  >
-    <Card>
-      <h3 class="text-xl font-semibold">Map development</h3>
-      <p class="mt-2 text-brand-muted">
-        Use this section to document service pathways, referral points, and
-        places where the system map depends on data still being collected or
-        validated.
-      </p>
-    </Card>
+    description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
+  />
+
+  <Section>
+    <label class="font-bold metadata">Select system map</label>
+    <div class="mt-2">
+    <Chip label="State of Ohio" active />
+    <Chip label="Toledo (OH-501)" />
+  </div>
   </Section>
+  
 </MainLayout>
+
