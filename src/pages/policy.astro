@@ -1,0 +1,26 @@
+---
+// Route: /policy
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Card from "../components/ui/Card.astro";
+---
+
+<MainLayout
+  title="Policy & Funding | COHHIO YHSI Report"
+  description="Policy and funding notes connected to youth homelessness system maps and non-PII data analysis."
+>
+  <Section
+    eyebrow="Policy & Funding"
+    title="Decision points and resource alignment"
+    description="A working space for connecting system findings to funding opportunities, advocacy priorities, and implementation decisions."
+  >
+    <Card>
+      <h3 class="text-xl font-semibold">Policy lens</h3>
+      <p class="mt-2 text-brand-muted">
+        Translate evidence from the data catalog and system maps into clear
+        funding questions, policy risks, and areas where additional partner
+        input is needed.
+      </p>
+    </Card>
+  </Section>
+</MainLayout>

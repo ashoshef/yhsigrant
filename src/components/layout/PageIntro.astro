@@ -1,0 +1,15 @@
+---
+const { eyebrow, title, description, class: className = "" } = Astro.props;
+---
+
+<section class:list={["mx-auto max-w-6xl px-6 py-6", className]}>
+  <div class="">
+    {eyebrow && <p class="mb-4 eyebrow text-xs">{eyebrow}</p>}
+
+    {title && <h2>{title}</h2>}
+
+    {description && <p>{description}</p>}
+
+    <slot />
+  </div>
+</section>

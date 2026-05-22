@@ -1,0 +1,30 @@
+---
+// Files inside src/pages become routes automatically. This file renders "/".
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Card from "../components/ui/Card.astro";
+---
+
+<MainLayout
+  title="Overview | COHHIO YHSI Report"
+  description="Overview of the COHHIO YHSI report and the data used to support youth homelessness system analysis."
+>
+  <Section
+    eyebrow="Overview"
+    title="Youth homelessness system intelligence"
+    description="A concise report hub for data cataloging, system mapping, investigation, and policy analysis."
+  >
+    <div class="grid gap-8">
+      <Card>
+        <p class="eyebrow">Housing Access</p>
+        <h2 class="section-title">
+          Youth often enter through fragmented intake systems
+        </h2>
+        <p class="body-copy">
+          Many youth first encounter the system through schools, shelters, or
+          informal referrals rather than coordinated entry.
+        </p>
+      </Card>
+    </div>
+  </Section>
+</MainLayout>

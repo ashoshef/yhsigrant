@@ -1,0 +1,28 @@
+---
+// A small button abstraction keeps visual styling consistent. It can render as
+// an <a> when href is provided or as a real <button> for form/action behavior.
+const { href, variant = "primary", type = "button" } = Astro.props;
+
+// base holds shared classes; variants add the few classes that differ by style.
+const base =
+  "inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition duration-200 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2";
+
+const variants = {
+  primary: "bg-brand-primary text-white hover:bg-brand-primary-hover",
+  secondary:
+    "border border-brand-border bg-brand-surface text-brand-text hover:bg-slate-50",
+};
+---
+
+{
+  /* Links navigate to another route; buttons perform an action on the current page. */
+  href ? (
+    <a href={href} class={`${base} ${variants[variant]}`}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={`${base} ${variants[variant]}`}>
+      <slot />
+    </button>
+  )
+}

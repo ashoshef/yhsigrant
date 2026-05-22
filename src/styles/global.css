@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Font packages are imported once globally so every page/component can use them. */
+@import "@fontsource/inter";
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+
+/* Keep tokens before typography so typography can read the custom properties. */
+@import "./tokens.css";
+@import "./typography.css";
+
+@theme {
+  --color-primary: var(--color-primary-500);
+  --color-secondary: var(--color-secondary-500);
+  --color-brand-primary: var(--color-primary-500);
+  --color-brand-primary-hover: var(--color-primary-600);
+  --color-brand-surface: var(--color-bg-surface);
+  --color-brand-text: var(--color-text-body);
+  --color-brand-muted: var(--color-text-muted);
+  --color-brand-border: var(--color-border-primary);
+}
+
+html {
+  /* Prevents the page from shifting horizontally when a scrollbar appears. */
+  scrollbar-gutter: stable;
+}
+
+.card {
+  gap: var(--space-xs);
+  font-size: var(--text-m);
+  color: var(--color-text-body);
+  background: var(--color-bg-body);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-s);
+}

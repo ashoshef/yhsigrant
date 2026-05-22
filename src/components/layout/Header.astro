@@ -1,0 +1,36 @@
+---
+import TabsNav from "../navigation/TabsNav.astro";
+
+// The header owns the top-level site navigation. Keeping the tab data in one
+// array makes it easy to add, remove, or reorder sections later.
+const tabs = [
+  { label: "Overview", href: "/" },
+  { label: "Investigate", href: "/investigate" },
+  { label: "System Maps", href: "/system-maps" },
+  { label: "Policy & Funding", href: "/policy" },
+  { label: "Data Catalog", href: "/data-catalog" },
+];
+
+// Astro.url is available in every Astro component. Passing the current path
+// into TabsNav lets the nav mark the active tab for visual and screen reader use.
+const currentPath = Astro.url.pathname;
+---
+
+<header>
+  <div class="mx-auto max-w-6xl px-6 pt-12">
+    <p class="eyebrow">COHHIO</p>
+
+    <h1 class="mt-4 max-w-4xl">YHSI Report 2026</h1>
+
+    <p class="mt-6 max-w-3xl">
+      A working index of non-PII datasets used to support youth homelessness
+      system maps, visualizations, reports, and advocacy materials.
+    </p>
+
+    <p class="mt-2 max-w-3xl metadata">Last updated: 05/22/2026</p>
+
+    <div class="mt-5">
+      <TabsNav tabs={tabs} currentPath={currentPath} id="site-section-nav" />
+    </div>
+  </div>
+</header>

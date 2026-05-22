@@ -1,0 +1,73 @@
+---
+// MetricCard presents one Continuum of Care plus a small set of comparable
+// metrics. The props are intentionally plain data so pages can map over arrays
+// instead of repeating the same markup for every card.
+const {
+  code,
+  name,
+  subtitle,
+  accent = "border-slate-400",
+  youthServed = null,
+  crisisBeds = null,
+  permHousing = null,
+} = Astro.props;
+
+// Null means "we do not have this data yet." Showing a dash is clearer than
+// showing 0, because 0 would imply the measured count is actually zero.
+const formatValue = (value) => value ?? "-";
+const isMissing = (value) => value === null || value === undefined;
+---
+
+<article class={`rounded-xl border-l-8 bg-white p-6 shadow-sm ${accent}`}>
+  <header>
+    <h3 class="flex gap-3 text-2xl leading-tight text-brand-text">
+      <span class="font-normal">{code}</span>
+      <span class="font-bold">{name}</span>
+    </h3>
+
+    <p class="mt-1 text-xl leading-7 text-brand-text">
+      {subtitle}
+    </p>
+  </header>
+
+  <div class="my-5 border-t border-brand-border"></div>
+
+  <!-- dl/dt/dd are semantic HTML for label/value pairs, which fits metrics well. -->
+  <dl class="grid grid-cols-3 divide-x divide-brand-border">
+    <div class="px-4 text-center first:pl-0">
+      <dd
+        class:list={[
+          "mb-2 text-3xl font-bold",
+          isMissing(youthServed) ? "text-brand-muted" : "text-brand-text",
+        ]}
+      >
+        {formatValue(youthServed)}
+      </dd>
+      <dt class="text-lg text-brand-text">youth served</dt>
+    </div>
+
+    <div class="px-4 text-center">
+      <dd
+        class:list={[
+          "mb-2 text-3xl font-bold",
+          isMissing(crisisBeds) ? "text-brand-muted" : "text-brand-text",
+        ]}
+      >
+        {formatValue(crisisBeds)}
+      </dd>
+      <dt class="text-lg text-brand-text">crisis beds</dt>
+    </div>
+
+    <div class="px-4 text-center last:pr-0">
+      <dd
+        class:list={[
+          "mb-2 text-3xl font-bold",
+          isMissing(permHousing) ? "text-brand-muted" : "text-brand-text",
+        ]}
+      >
+        {formatValue(permHousing)}
+      </dd>
+      <dt class="text-lg text-brand-text">→ perm housing</dt>
+    </div>
+  </dl>
+</article>

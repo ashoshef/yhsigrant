@@ -1,0 +1,39 @@
+---
+// Section standardizes page spacing and optional section headings. This avoids
+// every page hand-writing the same max-width, padding, and heading structure.
+
+const {
+  class: className = "",
+  background = "body",
+  eyebrow,
+  title,
+  description,
+} = Astro.props;
+
+const backgroundClass =
+  {
+    body: "bg-[var(--color-bg-body)]",
+    subtle: "bg-[var(--color-bg-subtle)]",
+    surface: "bg-[var(--color-bg-surface)]",
+    muted: "bg-[var(--color-bg-muted)]",
+  }[background] ?? "bg-[var(--color-bg-body)]";
+
+const hasIntro = eyebrow || title || description;
+---
+
+<section
+  class:list={["mx-auto max-w-6xl px-6 py-6", backgroundClass, className]}
+>
+  {
+    hasIntro && (
+      <div class="mb-6 max-w-3xl">
+        {eyebrow && <p class="mb-2 eyebrow text-xs">{eyebrow}</p>}
+        {title && <h2>{title}</h2>}
+        {description && <p class="mt-3">{description}</p>}
+      </div>
+    )
+  }
+
+  <!-- Child content passed between <Section>...</Section> appears here. -->
+  <slot />
+</section>

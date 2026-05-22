@@ -1,0 +1,83 @@
+---
+// Astro supports TypeScript in component frontmatter. This type documents the
+// shape each tab object must have: display text plus the URL it points to.
+type Tab = {
+  label: string;
+  href: string;
+};
+
+// currentPath defaults to the actual browser path, but callers can override it
+// when they need the nav to highlight a different route.
+const {
+  tabs = [],
+  currentPath = Astro.url.pathname,
+  id = "section-nav",
+  ariaLabel = "Section navigation",
+}: {
+  tabs: Tab[];
+  currentPath?: string;
+  id?: string;
+  ariaLabel?: string;
+} = Astro.props;
+
+const normalizePath = (path: string) => {
+  const [pathname] = path.split("#");
+  return pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+};
+
+const normalizedCurrentPath = normalizePath(currentPath);
+
+// The selected mobile <option> needs a single current tab value. If none of the
+// hrefs match the current path, fall back to the first tab so the select is not empty.
+const currentTab =
+  tabs.find((tab) => normalizePath(tab.href) === normalizedCurrentPath) ??
+  tabs[0];
+---
+
+<nav class="border-b" aria-label={ariaLabel}>
+  <!-- Desktop: regular links are best when there is enough horizontal space. -->
+  <div class="hidden md:flex gap-6">
+    {
+      tabs.map((tab) => {
+        // isActive controls both styling and aria-current. aria-current tells
+        // assistive tech which navigation item represents the current page.
+        const isActive = normalizePath(tab.href) === normalizedCurrentPath;
+
+        return (
+          <a
+            href={tab.href}
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              "border-b-4 px-1 py-3",
+              isActive
+                ? "border-primary text-primary font-bold"
+                : "border-transparent text-gray-500 hover:border-purple-300 hover:text-purple-300",
+            ]}
+          >
+            {tab.label}
+          </a>
+        );
+      })
+    }
+  </div>
+
+  <!-- Mobile: a select saves horizontal space while preserving the same routes. -->
+  <div class="md:hidden py-3">
+    <label for={id} class="sr-only"> Choose a section </label>
+
+    <select
+      id={id}
+      aria-label={ariaLabel}
+      class="w-full rounded-lg border bg-white px-4 py-3 text-base"
+      onchange="window.location.href = this.value"
+    >
+      {
+        tabs.map((tab) => (
+          <option value={tab.href} selected={currentTab?.href === tab.href}>
+            {tab.label}
+          </option>
+        ))
+      }
+    </select>
+  </div>
+</nav>

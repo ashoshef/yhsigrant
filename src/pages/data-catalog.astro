@@ -1,0 +1,66 @@
+---
+// Route: /data-catalog
+
+import MainLayout from "../layouts/MainLayout.astro";
+import PageIntro from "../components/layout/PageIntro.astro";
+import Section from "../components/layout/Section.astro";
+import DatasetCard from "../components/ui/DatasetCard.astro";
+
+import { datacatalog } from "../data/datacatalog";
+
+type Dataset = (typeof datacatalog)[number];
+
+type DatasetGroup = {
+  description?: string;
+  datasets: Dataset[];
+};
+
+const groupedDatasets = datacatalog.reduce<Record<string, DatasetGroup>>(
+  (groups, dataset) => {
+    const category = dataset.category || "Other";
+
+    if (!groups[category]) {
+      groups[category] = {
+        description: dataset.categoryDescription,
+        datasets: [],
+      };
+    }
+
+    groups[category].datasets.push(dataset);
+
+    return groups;
+  },
+  {},
+);
+---
+
+<MainLayout
+  title="Data Catalog | COHHIO YHSI Report"
+  description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
+>
+  <PageIntro
+    eyebrow="Resources"
+    title="Data Catalog"
+    description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
+  />
+
+  {
+    Object.entries(groupedDatasets).map(([category, group]) => (
+      <Section class="px-6 py-6" background="body">
+        <h4>{category}</h4>
+
+        {group.description && (
+          <p class="mb-4">
+            {group.description}
+          </p>
+        )}
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          {group.datasets.map((dataset) => (
+            <DatasetCard {...dataset} />
+          ))}
+        </div>
+      </Section>
+    ))
+  }
+</MainLayout>

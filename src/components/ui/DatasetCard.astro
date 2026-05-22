@@ -1,0 +1,66 @@
+---
+const {
+  title,
+  description,
+  reportingLevel,
+  lastModified,
+  fileLabel,
+  fileUrl,
+  fields = [],
+} = Astro.props;
+---
+
+<article class="p-6 card">
+  <header>
+    <p>
+      {reportingLevel}
+    </p>
+
+    <p class="font-bold text-primary">
+      {title}
+    </p>
+
+    {description && <p class="text-sm">{description}</p>}
+  </header>
+
+  <dl class="flex flex-wrap gap-y-2 gap-x-6 pt-3 mt-4 text-sm border-t">
+    {
+      lastModified && (
+        <div>
+          <dt>Last modified</dt>
+          <dd>{lastModified}</dd>
+        </div>
+      )
+    }
+
+    {
+      fileUrl && (
+        <div>
+          <dt>File link</dt>
+          <dd class="mt-0.5">
+            <a href={fileUrl}>{fileLabel ?? title}</a>
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+
+  {
+    fields.length > 0 && (
+      <section class="pt-3 mt-4 border-t">
+        <p class="font-bold">Field definitions</p>
+        <dl class="grid gap-y-3 gap-x-6 mt-3 md:grid-cols-2">
+          {fields.map((field) => (
+            <div>
+              <dt class="text-sm font-bold text-primary">{field.name}</dt>
+
+              {field.description && (
+                <dd class="text-xs">{field.description}</dd>
+              )}
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+</article>

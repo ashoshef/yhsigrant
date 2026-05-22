@@ -1,0 +1,49 @@
+---
+// Client-side chart example. Astro renders the empty <div>, then the browser
+// runs the script and Observable Plot turns the data below into an SVG chart.
+// If this component is rendered more than once on a page, give each chart a
+// unique id so document.querySelector targets the right container.
+---
+
+<div id="chart"></div>
+
+<script>
+  import * as Plot from "@observablehq/plot";
+
+  // Placeholder data. Later this can come from props, a local data file, or an API.
+  const data = [
+    { month: "Jan", value: 12 },
+    { month: "Feb", value: 18 },
+    { month: "Mar", value: 10 },
+    { month: "Apr", value: 22 },
+  ];
+
+  // Plot.plot returns an SVG/HTML element. We configure axes and marks here,
+  // then append the finished chart into the div Astro rendered above.
+  const chart = Plot.plot({
+    height: 300,
+
+    x: {
+      label: "Month",
+    },
+
+    y: {
+      label: "Value",
+      grid: true,
+    },
+
+    marks: [
+      Plot.lineY(data, {
+        x: "month",
+        y: "value",
+      }),
+
+      Plot.dot(data, {
+        x: "month",
+        y: "value",
+      }),
+    ],
+  });
+
+  document.querySelector("#chart").append(chart);
+</script>

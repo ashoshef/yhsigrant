@@ -1,0 +1,26 @@
+---
+// Route: /investigate
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Card from "../components/ui/Card.astro";
+---
+
+<MainLayout
+  title="Investigate | COHHIO YHSI Report"
+  description="Investigation workspace for youth homelessness system questions, data gaps, and follow-up analysis."
+>
+  <Section
+    eyebrow="Investigate"
+    title="Questions, gaps, and follow-up analysis"
+    description="A place to track what the data suggests, what still needs validation, and where partners may need deeper context."
+  >
+    <Card>
+      <h3 class="text-xl font-semibold">Current focus</h3>
+      <p class="mt-2 text-brand-muted">
+        Identify where youth are entering the response system, which pathways
+        are least visible in shared data, and what context is needed before
+        turning patterns into recommendations.
+      </p>
+    </Card>
+  </Section>
+</MainLayout>

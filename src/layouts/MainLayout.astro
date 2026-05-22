@@ -1,0 +1,73 @@
+---
+// This layout is the shared page shell. Pages pass their content into the
+// <slot /> below, while the layout owns global CSS, metadata, header, footer,
+// and scripts that should appear on every page.
+import "../styles/global.css";
+
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+
+import { ClientRouter } from "astro:transitions";
+
+// Props let each page customize the browser tab title and meta description.
+// The defaults keep pages valid even before final page-specific copy exists.
+const {
+  title = "COHHIO - YHSI Grant Report 2026",
+  description = "A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <!-- Enables Astro's client-side route transitions between pages. -->
+    <ClientRouter />
+  </head>
+
+  <body class="min-h-screen antialiased">
+    <Header />
+
+    <main>
+      <!-- The current page's content is rendered here. -->
+      <slot />
+    </main>
+
+    <Footer />
+    <script>
+      // The child script lets this Astro app report its height when embedded
+      // inside another site, such as a WordPress page.
+      import "@iframe-resizer/child";
+    </script>
+
+    <!--
+  WordPress embed note:
+  Use this parent-side code on the WordPress page that embeds the deployed
+  Astro report. The Astro app itself only needs the child import above.
+
+  <iframe
+  id="yhsi-report"
+  src="YOUR_DEPLOYED_ASTRO_URL_HERE"
+  style="width:100%; border:0;"
+  scrolling="no"
+  title="COHHIO YHSI Report"
+></iframe>
+
+<script type="module">
+  import iframeResize from "https://cdn.jsdelivr.net/npm/@iframe-resizer/parent/+esm";
+
+  iframeResize(
+    {
+      license: "GPLv3",
+      checkOrigin: [
+        "YOUR_DEPLOYED_ASTRO_ORIGIN_HERE"
+      ]
+    },
+    "#yhsi-report"
+  );
+</script>-->
+  </body>
+</html>

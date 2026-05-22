@@ -1,0 +1,26 @@
+---
+// Route: /system-maps
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Card from "../components/ui/Card.astro";
+---
+
+<MainLayout
+  title="System Maps | COHHIO YHSI Report"
+  description="System map workspace for youth homelessness pathways, touchpoints, and data-supported service flow analysis."
+>
+  <Section
+    eyebrow="System Maps"
+    title="System Maps"
+    description="Visual and narrative models of youth homelessness pathways, from access points through housing outcomes."
+  >
+    <Card>
+      <h3 class="text-xl font-semibold">Map development</h3>
+      <p class="mt-2 text-brand-muted">
+        Use this section to document service pathways, referral points, and
+        places where the system map depends on data still being collected or
+        validated.
+      </p>
+    </Card>
+  </Section>
+</MainLayout>
