@@ -3,6 +3,7 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Section from "../components/layout/Section.astro";
 import Card from "../components/ui/Card.astro";
+import KpiCard from "../components/ui/KpiCard.astro";
 ---
 
 <MainLayout
@@ -10,17 +11,64 @@ import Card from "../components/ui/Card.astro";
   description="Overview of the COHHIO YHSI report and the data used to support youth homelessness system analysis."
 >
   <Section
-    eyebrow="Overview"
-    title="Youth homelessness system intelligence"
+    eyebrow="Eyebrow"
+    title="Overview"
     description="A concise report hub for data cataloging, system mapping, investigation, and policy analysis."
   >
-    <div class="grid gap-8">
+
+    <div class="grid gap-6 pb-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <KpiCard 
+      eyebrow="Eyebrow"
+      value="8,000"
+      label="homeless youth"
+      details="This number came from XYZ report."
+      linkUrl="https://url"
+      linkName="Additional information">
+      </KpiCard>
+      <KpiCard 
+      eyebrow="Eyebrow"
+      value="8,000"
+      label="homeless youth"
+      details="This number came from XYZ report."
+      linkUrl="https://url"
+      linkName="Additional information">
+      </KpiCard>
+      <KpiCard 
+      eyebrow="Eyebrow"
+      value="8,000"
+      label="homeless youth"
+      details="This number came from XYZ report."
+      linkUrl="https://url"
+      linkName="Additional information">
+      </KpiCard>
+      <KpiCard 
+      eyebrow="Eyebrow"
+      value="8,000"
+      label="homeless youth"
+      details="This number came from XYZ report."
+      linkUrl="https://url"
+      linkName="Additional information">
+      </KpiCard>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
       <Card>
-        <p class="eyebrow">Housing Access</p>
-        <h2 class="section-title">
+        <p class="text-xs eyebrow">Housing Access</p>
+        <p class="font-semibold text-primary">
           Youth often enter through fragmented intake systems
-        </h2>
-        <p class="body-copy">
+        </p>
+        <p class="text-sm">
+          Many youth first encounter the system through schools, shelters, or
+          informal referrals rather than coordinated entry.
+        </p>
+      </Card>
+
+      <Card>
+        <p class="text-xs eyebrow">Housing Access</p>
+        <p class="font-semibold text-primary">
+          Youth often enter through fragmented intake systems
+        </p>
+        <p class="text-sm">
           Many youth first encounter the system through schools, shelters, or
           informal referrals rather than coordinated entry.
         </p>

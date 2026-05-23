@@ -1,0 +1,22 @@
+---
+const {
+  eyebrow,
+  value,
+  label,
+  details,
+  linkUrl,
+  linkName,
+} = Astro.props;
+---
+
+<section class="grid gap-1 p-6 card">
+    <span class="text-xs eyebrow">{eyebrow}</span>
+    <span class="text-5xl font-bold text-primary">
+     {value}
+    </span>
+    <p class="font-semibold text-s">
+      {label}
+    </p>
+    <span class="metadata">{details}</span>
+    <a class="text-xs font-medium underline" href=["{linkUrl}"]>{linkName}</a>
+</section>

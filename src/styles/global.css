@@ -27,7 +27,6 @@ html {
 }
 
 .card {
-  gap: var(--space-xs);
   font-size: var(--text-m);
   color: var(--color-text-body);
   background: var(--color-bg-body);

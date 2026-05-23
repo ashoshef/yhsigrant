@@ -1,0 +1,54 @@
+---
+import Chip from "../ui/Chip.astro";
+
+const currentPath = Astro.url.pathname;
+
+const isActive = (href: string) => {
+  const normalize = (path: string) =>
+    path === "/" ? "/" : path.replace(/\/+$/, "");
+
+  return normalize(currentPath) === normalize(href);
+};
+---
+
+<div class="mb-4">
+  <label class="font-bold text-primary">
+    Select system map
+  </label>
+
+  <div class="flex flex-wrap gap-2 mt-2">
+    <Chip
+      label="State of Ohio"
+      href="/system-maps/state"
+      active={isActive("/system-maps/state")}
+    />
+
+    <Chip
+      label="Toledo (OH-501)"
+      href="/system-maps/oh-501"
+      active={isActive("/system-maps/oh-501")}
+    />
+
+    <Chip
+    label="Name (OH-500)"
+    href="/system-maps/oh-501"
+    active={isActive("/system-maps/oh-502")}
+  />
+  <Chip
+  label="Name (OH-500)"
+  href="/system-maps/oh-501"
+  active={isActive("/system-maps/oh-503")}
+/>
+<Chip
+label="Name (OH-500)"
+href="/system-maps/oh-501"
+active={isActive("/system-maps/oh-504")}
+/>
+<Chip
+label="Name (OH-500)"
+href="/system-maps/oh-501"
+active={isActive("/system-maps/oh-505")}
+/>
+
+  </div>
+</div>

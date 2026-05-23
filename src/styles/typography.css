@@ -33,7 +33,7 @@ h6 {
 h1,
 .h1,
 .page-title {
-  font-size: var(--text-4xl);
+  font-size: var(--text-5xl);
   line-height: var(--leading-tight);
   font-weight: 700;
   letter-spacing: -0.03em;

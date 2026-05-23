@@ -1,9 +1,8 @@
 ---
-// Astro supports TypeScript in component frontmatter. This type documents the
-// shape each tab object must have: display text plus the URL it points to.
 type Tab = {
   label: string;
   href: string;
+  matchHref?: string;
 };
 
 // currentPath defaults to the actual browser path, but callers can override it
@@ -21,27 +20,43 @@ const {
 } = Astro.props;
 
 const normalizePath = (path: string) => {
-  const [pathname] = path.split("#");
+  const [pathname] = path.split(/[?#]/);
   return pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
 };
 
 const normalizedCurrentPath = normalizePath(currentPath);
 
-// The selected mobile <option> needs a single current tab value. If none of the
-// hrefs match the current path, fall back to the first tab so the select is not empty.
-const currentTab =
-  tabs.find((tab) => normalizePath(tab.href) === normalizedCurrentPath) ??
-  tabs[0];
+const getDefaultMatchHref = (href: string) => {
+  const normalizedHref = normalizePath(href);
+  const parts = normalizedHref.split("/").filter(Boolean);
+
+  if (parts.length <= 1) return normalizedHref;
+
+  return `/${parts[0]}`;
+};
+
+const isActivePath = (tab: Tab) => {
+  const normalizedHref = normalizePath(tab.matchHref ?? getDefaultMatchHref(tab.href));
+
+  if (normalizedHref === "/") return normalizedCurrentPath === "/";
+
+  return (
+    normalizedCurrentPath === normalizedHref ||
+    normalizedCurrentPath.startsWith(`${normalizedHref}/`)
+  );
+};
+
+const currentTab = tabs.find((tab) => isActivePath(tab)) ?? tabs[0];
 ---
 
 <nav class="border-b" aria-label={ariaLabel}>
   <!-- Desktop: regular links are best when there is enough horizontal space. -->
-  <div class="hidden md:flex gap-6">
+  <div class="hidden gap-6 md:flex">
     {
       tabs.map((tab) => {
         // isActive controls both styling and aria-current. aria-current tells
         // assistive tech which navigation item represents the current page.
-        const isActive = normalizePath(tab.href) === normalizedCurrentPath;
+        const isActive = isActivePath(tab);
 
         return (
           <a
@@ -50,7 +65,7 @@ const currentTab =
             class:list={[
               "border-b-4 px-1 py-3",
               isActive
-                ? "border-primary text-primary font-bold"
+                ? "border-primary text-primary font-extrabold"
                 : "border-transparent text-gray-500 hover:border-purple-300 hover:text-purple-300",
             ]}
           >
@@ -62,13 +77,13 @@ const currentTab =
   </div>
 
   <!-- Mobile: a select saves horizontal space while preserving the same routes. -->
-  <div class="md:hidden py-3">
+  <div class="py-3 md:hidden">
     <label for={id} class="sr-only"> Choose a section </label>
 
     <select
       id={id}
       aria-label={ariaLabel}
-      class="w-full rounded-lg border bg-white px-4 py-3 text-base"
+      class="px-4 py-3 w-full text-base bg-white rounded-lg border"
       onchange="window.location.href = this.value"
     >
       {

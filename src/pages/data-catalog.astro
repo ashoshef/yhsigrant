@@ -38,11 +38,13 @@ const groupedDatasets = datacatalog.reduce<Record<string, DatasetGroup>>(
   title="Data Catalog | COHHIO YHSI Report"
   description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
 >
-  <PageIntro
+  
+    <Section
     eyebrow="Resources"
     title="Data Catalog"
     description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
-  />
+      > </Section>
+
 
   {
     Object.entries(groupedDatasets).map(([category, group]) => (
