@@ -7,7 +7,7 @@ import CocStageCards from "../../components/system-maps/CocStageCards.astro";
 import CocPriorities from "../../components/system-maps/CocPriorities.astro";
 import { COC_DATA, COC_TABS } from "../../data/system-maps";
 import type { CocData } from "../../types/system-maps";
-import CoCSankey from "../../components/system-maps/CoCSankey.astro";
+import CocSankey from "../../components/system-maps/CocSankey.astro";
 
 import MapsNav from "../../components/navigation/MapsNav.astro";
 import MapGuide from "../../components/guides/MapGuide.astro";
@@ -38,7 +38,7 @@ const { data } = Astro.props as { data: CocData };
     <p class="mt-3">{data.description}</p>
   </div>
   <div class="max-w-5xl">
-    <CoCSankey data={data} />
+    <CocSankey data={data} />
   </div>
   <CocMetrics metrics={data.metrics} />
   <CocStageCards stages={data.stages} />
