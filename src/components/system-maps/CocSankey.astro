@@ -1,0 +1,224 @@
+---
+// src/components/system-maps/CocSankey.astro
+import { computeSankeyLayout } from "../../utils/sankey-layout";
+import type { CocData } from "../../types/system-maps";
+
+interface Props {
+  data: CocData;
+}
+
+const { data } = Astro.props;
+
+const LAYOUT_OPTS = {
+  viewWidth:   960,
+  padLeft:     10,
+  padRight:    200,
+  padTop:      54,
+  padBottom:   32,
+  nodeWidth:   14,
+  nodePad:     14,
+  plotHeight:  340,
+} as const;
+
+const hasSankey = !!data.sankey?.links?.length;
+
+const { nodes, links, viewWidth, viewHeight, padLeft, padTop, nodeWidth } =
+  hasSankey
+    ? computeSankeyLayout(data.sankey!.links, LAYOUT_OPTS)
+    : ({} as ReturnType<typeof computeSankeyLayout>);
+
+const annotations = data.sankey?.annotations ?? {};
+const totalHH     = data.sankey?.totalHH ?? 0;
+
+// Pre-compute flow labels so the template stays clean.
+const flowLabels = hasSankey
+  ? links
+      .filter((l) => l.width >= 7)
+      .map((l) => {
+        const sn   = nodes.find((n) => n.index === l.source)!;
+        const tn   = nodes.find((n) => n.index === l.target)!;
+        const pct  = Math.round((l.value / Math.max(sn.value, 1)) * 100);
+        const x    = sn.x + nodeWidth + (tn.x - sn.x - nodeWidth) * 0.37;
+        const y    = l.sourceY + (l.targetY - l.sourceY) * 0.37 + l.width / 2 - 4;
+        const text =
+          l.width > 14 ? `${l.value} HH · ${pct}%`
+          : l.width > 8 ? `${l.value} HH`
+          : `${pct}%`;
+        return { x, y, text };
+      })
+  : [];
+---
+
+{!hasSankey ? (
+  <p class="text-sm italic text-gray-400">
+    Flow diagram not yet available for this CoC.
+  </p>
+) : (
+  <div class="w-full">
+    <svg
+      viewBox={`0 0 ${viewWidth} ${viewHeight}`}
+      width="100%"
+      style="overflow: visible; display: block;"
+      role="img"
+      aria-label={`Youth system flow diagram for ${data.name}`}
+    >
+      <g transform={`translate(${padLeft}, ${padTop})`}>
+
+        {/* ── Flow bands ── */}
+        {links.map((link) => (
+          <path
+            d={link.path}
+            fill={link.color}
+            fill-opacity="0.18"
+            stroke={link.color}
+            stroke-opacity="0.1"
+            stroke-width="0.5"
+          />
+        ))}
+
+        {/* ── Flow labels ── */}
+        {flowLabels.map((fl) => (
+          <text
+            x={fl.x.toFixed(1)}
+            y={fl.y.toFixed(1)}
+            text-anchor="middle"
+            font-size="9"
+            style="fill: var(--color-text-tertiary);"
+          >
+            {fl.text}
+          </text>
+        ))}
+
+        {/* ── Node bars ── */}
+        {nodes
+          .filter((n) => n.value > 0)
+          .map((node) => (
+            <rect
+              x={node.x}
+              y={node.y.toFixed(1)}
+              width={nodeWidth}
+              height={Math.max(node.height, 4).toFixed(1)}
+              rx="2"
+              fill={node.color}
+              opacity="0.92"
+            />
+          ))}
+
+        {/* ── Node labels ── */}
+        {nodes
+          .filter((n) => n.value > 0)
+          .map((node) => {
+            const ann     = annotations[node.index];
+            const isEntry   = node.layer === 0;
+            const isOutcome = node.layer === 3;
+            const cx  = node.x + nodeWidth / 2;
+            const lx  = node.x + nodeWidth + 8; // outcome: label starts here
+            const pct = totalHH > 0 ? Math.round((node.value / totalHH) * 100) : null;
+
+            if (isEntry) return (
+              <g>
+                <text
+                  x={cx}
+                  y={(node.y - 13).toFixed(1)}
+                  text-anchor="middle"
+                  font-size="11"
+                  font-weight="500"
+                  fill={node.color}
+                >
+                  {node.name}
+                </text>
+                <text
+                  x={cx}
+                  y={(node.y - 2).toFixed(1)}
+                  text-anchor="middle"
+                  font-size="10"
+                  style="fill: var(--color-text-secondary);"
+                >
+                  {node.value} HH
+                </text>
+              </g>
+            );
+
+            if (isOutcome) return (
+              <g>
+                <text
+                  x={lx}
+                  y={(node.y + node.height / 2 - 7).toFixed(1)}
+                  dominant-baseline="middle"
+                  font-size="11"
+                  font-weight="500"
+                  fill={node.color}
+                >
+                  {node.name}
+                </text>
+                <text
+                  x={lx}
+                  y={(node.y + node.height / 2 + 7).toFixed(1)}
+                  dominant-baseline="middle"
+                  font-size="10"
+                  style="fill: var(--color-text-secondary);"
+                >
+                  {node.value} HH{pct !== null ? ` · ${pct}%` : ""}
+                </text>
+              </g>
+            );
+
+            // Program node (layers 1–2)
+            return (
+              <g>
+                {/* Name above bar */}
+                <text
+                  x={cx}
+                  y={(node.y - 13).toFixed(1)}
+                  text-anchor="middle"
+                  font-size="11"
+                  font-weight="500"
+                  fill={node.color}
+                >
+                  {node.name}
+                </text>
+
+                {/* Avg days below name */}
+                {ann?.avgDays && (
+                  <text
+                    x={cx}
+                    y={(node.y - 2).toFixed(1)}
+                    text-anchor="middle"
+                    font-size="9.5"
+                    style="fill: var(--color-text-secondary);"
+                  >
+                    {ann.avgDays}
+                  </text>
+                )}
+
+                {/* Provider name + capacity below bar (only if bar is tall enough) */}
+                {node.height > 16 && ann?.providers && (
+                  <text
+                    x={cx}
+                    y={(node.y + node.height + 10).toFixed(1)}
+                    text-anchor="middle"
+                    font-size="9"
+                    style="fill: var(--color-text-tertiary);"
+                  >
+                    {ann.providers}
+                  </text>
+                )}
+                {node.height > 16 && ann?.capacity && (
+                  <text
+                    x={cx}
+                    y={(node.y + node.height + 20).toFixed(1)}
+                    text-anchor="middle"
+                    font-size="9"
+                    style="fill: var(--color-text-tertiary);"
+                  >
+                    {ann.capacity}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+
+      </g>
+    </svg>
+  </div>
+)}

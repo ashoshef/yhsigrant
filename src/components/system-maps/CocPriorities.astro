@@ -1,14 +1,49 @@
 ---
-const { priorities } = Astro.props as { priorities: string[] };
----
+import Section from "../layout/Section.astro";
+import Chip from "../ui/Chip.astro";
 
-<div class="p-4 mt-6 rounded-xl border">
-  <p class="mb-3 text-sm font-medium text-gray-600">
-    Community priorities from YHSI planning sessions
-  </p>
-  <ul class="flex flex-wrap gap-2" role="list">
-    {priorities.map((p) => (
-      <li class="px-3 py-1.5 text-sm rounded-lg border">{p}</li>
+export type Area = "Access" | "Prevention / Diversion" | "Crisis / Emergency" | "Transitional" | "Permanent Housing";
+
+type Priority = {
+  area: Area
+  title?: string;
+  goal?: string;
+  details?: string;
+};
+
+const { priorities } = Astro.props as {
+  priorities: Priority[];
+};
+
+---
+<Section 
+  eyebrow="learn more"
+  background="subtle"
+  title="bloop"
+  description="Community priorities from YHSI planning sessions:">
+<div class="mt-8">
+  <h4>
+    
+  </h4>
+
+  <div class="grid gap-6 py-8 md:grid-cols-3">
+    {priorities.map((priority) => (
+      <article class="flex flex-col gap-1 px-3 py-3 bg-white rounded-md border">
+
+          <Chip label={priority.area} />
+          <span class="font-bold">{priority.title}</span>
+
+          {priority.goal && (
+            <p>{priority.goal}</p>
+          )}
+
+          {priority.details && (
+            <p class="text-xs">{priority.details}</p>
+          )}
+
+      </article>
     ))}
-  </ul>
+  </div>
 </div>
+</div>
+</Section>

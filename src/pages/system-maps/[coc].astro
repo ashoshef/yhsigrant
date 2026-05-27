@@ -1,11 +1,14 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import Section from "../../components/layout/Section.astro";
+
 import CocMetrics from "../../components/system-maps/CocMetrics.astro";
 import CocStageCards from "../../components/system-maps/CocStageCards.astro";
 import CocPriorities from "../../components/system-maps/CocPriorities.astro";
 import { COC_DATA, COC_TABS } from "../../data/system-maps";
 import type { CocData } from "../../types/system-maps";
+import CoCSankey from "../../components/system-maps/CoCSankey.astro";
+
 import MapsNav from "../../components/navigation/MapsNav.astro";
 import MapGuide from "../../components/guides/MapGuide.astro";
 
@@ -34,7 +37,9 @@ const { data } = Astro.props as { data: CocData };
     <h4>{data.name}</h4>
     <p class="mt-3">{data.description}</p>
   </div>
-
+  <div class="max-w-5xl">
+    <CoCSankey data={data} />
+  </div>
   <CocMetrics metrics={data.metrics} />
   <CocStageCards stages={data.stages} />
   <CocPriorities priorities={data.priorities} />

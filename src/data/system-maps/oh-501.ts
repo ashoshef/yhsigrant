@@ -62,12 +62,69 @@ export const oh501: CocData = {
       note: "RRH, PSH, FYI/FUP · no youth-dedicated PSH",
     },
   ],
-  priorities: [
-    "More youth-dedicated ES",
-    "Youth PSH expansion",
-    "Youth navigators",
-    "Central database",
-    "Transportation assistance",
-    "Lucas County YAB",
+  priorities: [ 
+    { area:"Access", title: "More youth-dedicated ES", goal: "Do the thing", details: "this is how" },
+    { area:"Crisis / Emergency",title: "Youth PSH expansion", goal: "Do the thing", details: "this is how"},
+    { area:"Permanent Housing",title: "Youth navigators", goal: "Do the thing", details: "this is how"},
+    { area:"Crisis / Emergency",title: "Central database", goal: "Do the thing", details: "this is how"},
+    { area:"Access",title: "More youth-dedicated ES", goal: "Do the thing", details: "this is how"},
+    { area:"Transitional",title: "Transportation assistance", goal: "Do the thing", details: "this is how"},
+    { area:"Access",title: "Lucas County YAB", goal: "Do the thing", details: "this is how"},
   ],
+
+  // ── Sankey data ─────────────────────────────────────────────────────────────
+  // Node indices:
+  //   0 entry · 1 ES/SH · 2 TH · 3 RRH · 4 PSH · 5 permanent · 6 returns · 7 other
+  sankey: {
+    totalHH: 247,
+    links: [
+      // Entry splits (confirmed Stella P AC Parenting Youth FY2024)
+      { source: 0, target: 1, value: 126 }, // 51% → ES/SH
+      { source: 0, target: 2, value: 24  }, // 10% → TH
+      { source: 0, target: 3, value: 91  }, // 37% direct → RRH
+      { source: 0, target: 4, value: 6   }, // 2%  direct → PSH
+
+      // ES/SH transitions (63% of ES → RRH, confirmed)
+      { source: 1, target: 3, value: 37  },
+      { source: 1, target: 7, value: 89  }, // exits from ES without housing
+
+      // TH transitions (71% of TH → RRH, confirmed)
+      { source: 2, target: 3, value: 17  },
+      { source: 2, target: 7, value: 7   },
+
+      // RRH outcomes (confirmed: 145 HH, 75% perm exit, 7% returns)
+      { source: 3, target: 5, value: 109 },
+      { source: 3, target: 6, value: 10  },
+      { source: 3, target: 7, value: 26  },
+
+      // PSH outcomes (confirmed: 5 of 6 HH with move-in dates)
+      { source: 4, target: 5, value: 5   },
+      { source: 4, target: 7, value: 1   },
+    ],
+    annotations: {
+      1: {
+        avgDays:   "avg 52 days · Stella P: 126 HH",
+        providers: "Sojourners Crisis TH · Columbiana YHDP",
+        capacity:  "6 confirmed units · ODH LFCAA ES overflow",
+      },
+      2: {
+        avgDays:   "avg 144 days · Stella P: 24 HH",
+        providers: "7 providers across BoS regions",
+        capacity:  "57 units (6 site-based + 51 scattered + TLP)",
+      },
+      3: {
+        avgDays:   "avg 52 days pre + 209 housed · Stella P: 145 HH",
+        providers: "9 YHDP + ODH providers",
+        capacity:  "167 total RRH units",
+      },
+      4: {
+        avgDays:   "avg 19 days pre-move-in · Stella P: 6 HH",
+        providers: "Hisle Park / PMHA",
+        capacity:  "45 PSH units · $6,562/unit",
+      },
+    },
+  },
+
 };
+
+
