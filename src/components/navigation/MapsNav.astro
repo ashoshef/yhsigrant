@@ -1,5 +1,6 @@
 ---
 import Chip from "../ui/Chip.astro";
+import { COC_DATA } from "../../data/system-maps";
 
 const currentPath = Astro.url.pathname;
 
@@ -9,6 +10,11 @@ const isActive = (href: string) => {
 
   return normalize(currentPath) === normalize(href);
 };
+
+const cocTabs = Object.entries(COC_DATA).map(([id, data]) => ({
+  label: data.name,
+  href: `/system-maps/${id}`,
+}));
 ---
 
 <div class="mb-4">
@@ -17,38 +23,13 @@ const isActive = (href: string) => {
   </label>
 
   <div class="flex flex-wrap gap-2 mt-2">
-    <Chip
-      label="State of Ohio"
-      href="/system-maps/state"
-      active={isActive("/system-maps/state")}
-    />
 
-    <Chip
-      label="Toledo (OH-501)"
-      href="/system-maps/oh-501"
-      active={isActive("/system-maps/oh-501")}
-    />
-
-    <Chip
-    label="Name (OH-500)"
-    href="/system-maps/oh-501"
-    active={isActive("/system-maps/oh-502")}
-  />
-  <Chip
-  label="Name (OH-500)"
-  href="/system-maps/oh-501"
-  active={isActive("/system-maps/oh-503")}
-/>
-<Chip
-label="Name (OH-500)"
-href="/system-maps/oh-501"
-active={isActive("/system-maps/oh-504")}
-/>
-<Chip
-label="Name (OH-500)"
-href="/system-maps/oh-501"
-active={isActive("/system-maps/oh-505")}
-/>
-
+    {cocTabs.map((tab) => (
+      <Chip
+        label={tab.label}
+        href={tab.href}
+        active={isActive(tab.href)}
+      />
+    ))}
   </div>
 </div>

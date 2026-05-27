@@ -1,0 +1,39 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Section from "../../components/layout/Section.astro";
+import { COC_DATA, COC_TABS } from "../../data/system-maps";
+import MapGuide from "../../components/guides/MapGuide.astro";
+import MapsNav from "../../components/navigation/MapsNav.astro";
+
+return Astro.redirect("/system-maps/state")
+---
+
+<!--<MainLayout title="System Maps">
+    <Section
+    eyebrow="Resources"
+    title="System Maps"
+    description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
+  > 
+  <div class="mb-4">
+      <MapsNav />
+      
+        {Object.entries(COC_DATA).map(([id, data]) => (
+          <a
+            href={`/system-maps/${id}`}
+            class="block p-5 bg-white rounded-2xl border shadow-sm border-slate-200 hover:bg-slate-50"
+          >
+            <p class="text-sm font-semibold tracking-wide text-sky-700 uppercase">
+              Local CoC System Map
+            </p>
+            <h2 class="mt-2 text-xl font-bold text-slate-950">{data.name}</h2>
+          </a>
+        ))}
+     
+  
+     <MapGuide />
+    
+  </div>
+
+</Section>
+   
+</MainLayout> -->

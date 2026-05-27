@@ -1,0 +1,72 @@
+---
+const steps = [
+    {
+    number: "",
+    title: "How to read the CoC maps that follow",
+    body: "",
+    note: "Short description of these phases",
+    color: "white",
+  },
+    {
+    number: "01",
+    title: "Access",
+    body: "“Front Porch” services — outreach, drop-in, hotlines, peer navigation",
+    note: "Before the front door",
+    color: "blue",
+  },
+  {
+    number: "02",
+    title: "Prevention / Diversion",
+    body: "Financial assistance, diversion counseling — avoid system entry",
+    note: "Before homelessness occurs",
+    color: "green",
+  },
+  {
+    number: "03",
+    title: "Crisis / Emergency",
+    body: "Low-barrier shelter and emergency services",
+    note: "0–6 months",
+    color: "gold",
+  },
+  {
+    number: "04",
+    title: "Transitional",
+    body: "TH, host homes, scattered site — temporary with services",
+    note: "6 months–2 years",
+    color: "purple",
+  },
+  {
+    number: "05",
+    title: "Permanent Housing",
+    body: "RRH, PSH, FYI/FUP — lease in own name or no time limit",
+    note: "6 months → years",
+    color: "teal",
+  },
+];
+
+const colorClasses = {
+  blue: "bg-blue-50 text-blue-900",
+  green: "bg-lime-50 text-lime-900",
+  gold: "bg-amber-50 text-amber-900",
+  purple: "bg-violet-50 text-violet-900",
+  teal: "bg-emerald-50 text-emerald-900",
+  white: "bg-white text-primary",
+};
+---
+
+<section class="py-6 space-y-2">
+ <!-- <p class="text-xs font-semibold uppercase tracking-[0.10em] text-slate-700">
+    How to read the CoC maps that follow
+  </p>--> 
+
+  <div class="grid gap-4 md:grid-cols-3">
+    {steps.map((step) => (
+      <article class={`rounded-2xl p-4 ${colorClasses[step.color]}`}>
+        <p class="font-light">{step.number}</p>
+        <p class="mt-1 font-bold leading-snug">{step.title}</p>
+        <p class="mt-2 text-sm font-bold opacity-60">{step.note}</p>
+        <p class="mt-1 text-sm leading-snug opacity-80">{step.body}</p> 
+      </article>
+    ))}
+  </div>
+</section>

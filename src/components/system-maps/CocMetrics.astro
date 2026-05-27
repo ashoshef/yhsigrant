@@ -1,0 +1,38 @@
+---
+import KpiCard from "../ui/KpiCard.astro";
+type CocMetricsProps = {
+  daysHomeless: number;
+  exitRate: number;
+  returnRate: number;
+  avgDaysToReturn: number;
+};
+
+const { metrics } = Astro.props as { metrics: CocMetricsProps };
+---
+
+<div class="grid grid-cols-3 gap-3 mt-4">
+  <KpiCard 
+      eyebrow="Eyebrow"
+      value={metrics.daysHomeless}
+      label="Avg days homeless before housing"
+      details="additional details"
+      linkUrl="https://url"
+      linkName="Additional information">
+  </KpiCard>
+
+  
+  <div class="p-4 rounded-xl border bg-stone-50">
+    <p class="text-sm text-gray-500">Exit to permanent housing</p>
+    <p class="mt-1 text-4xl font-semibold">{metrics.exitRate}%</p>
+    <p class="mt-1 text-xs text-gray-400">of exiting HH</p>
+  </div>
+  <div class="p-4 rounded-xl border bg-stone-50">
+    <p class="text-sm text-gray-500">System returns</p>
+    <p class="mt-1 text-4xl font-semibold">{metrics.returnRate}%</p>
+    <p class="mt-1 text-xs text-gray-400">
+      {metrics.avgDaysToReturn > 0
+        ? `avg ${metrics.avgDaysToReturn} days to return`
+        : "no returns recorded"}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+---
+const { priorities } = Astro.props as { priorities: string[] };
+---
+
+<div class="p-4 mt-6 rounded-xl border">
+  <p class="mb-3 text-sm font-medium text-gray-600">
+    Community priorities from YHSI planning sessions
+  </p>
+  <ul class="flex flex-wrap gap-2" role="list">
+    {priorities.map((p) => (
+      <li class="px-3 py-1.5 text-sm rounded-lg border">{p}</li>
+    ))}
+  </ul>
+</div>

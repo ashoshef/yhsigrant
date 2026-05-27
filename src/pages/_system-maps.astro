@@ -1,11 +1,12 @@
 ---
 // Route: /data-catalog
 
-import MainLayout from "../../layouts/MainLayout.astro";
-import Section from "../../components/layout/Section.astro";
-import Card from "../../components/ui/Card.astro";
-import Chip from "../../components/ui/Chip.astro";
-import MapsNav from "../../components/navigation/MapsNav.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import MapsNav from "../components/navigation/MapsNav.astro";
+import MapGuide from "../components/guides/MapGuide.astro";
 ---
 
 <MainLayout
@@ -19,7 +20,7 @@ import MapsNav from "../../components/navigation/MapsNav.astro";
     description="A working index of non-PII datasets used to support youth homelessness system maps, visualizations, reports, and advocacy materials."
   > 
   <div class="mb-4">
-     
+    <MapGuide />
       <MapsNav />
         <Card class="grid mt-4">
             <span style="height: 250px">State of Ohio Placeholder content</span>

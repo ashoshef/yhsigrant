@@ -1,0 +1,194 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Section from "../../components/layout/Section.astro";
+import CocMetrics from "../../components/system-maps/CocMetrics.astro";
+import CocStageCards from "../../components/system-maps/CocStageCards.astro";
+import CocPriorities from "../../components/system-maps/CocPriorities.astro";
+import { COC_DATA, COC_TABS } from "../../data/system-maps";
+import type { CocData } from "../../types/system-maps";
+import MapsNav from "../../components/navigation/MapsNav.astro";
+import MapGuide from "../../components/guides/MapGuide.astro";
+
+export function getStaticPaths() {
+  return Object.entries(COC_DATA).map(([id, data]) => ({
+    params: { coc: id },
+    props: { data },
+  }));
+}
+
+const { data } = Astro.props as { data: CocData };
+---
+
+  <MainLayout
+  title={`System Maps — ${data.name}`}
+  description="Investigation workspace for youth homelessness system questions, data gaps, and follow-up analysis."
+>
+  <Section
+    eyebrow="Continuums of Care"
+    title="System Maps"
+    description="A place to track what the data suggests, what still needs validation, and where partners may need deeper context."
+  >
+  <MapsNav tabs={COC_TABS} ariaLabel="CoC system map navigation" />
+
+  <div class="mt-6">
+    <h4>{data.name}</h4>
+    <p class="mt-3">{data.description}</p>
+  </div>
+
+  <CocMetrics metrics={data.metrics} />
+  <CocStageCards stages={data.stages} />
+  <CocPriorities priorities={data.priorities} />
+  <MapGuide />
+</div>
+</Section>
+</MainLayout>
+
+
+<!-- ---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { COC_DATA } from "../../data/system-maps";
+import MapGuide from "../../components/guides/MapGuide.astro";
+import MapsNav from "../../components/navigation/MapsNav.astro";
+
+export function getStaticPaths() {
+  return Object.entries(COC_DATA).map(([id, data]) => ({
+    params: { coc: id },
+    props: { data },
+  }));
+}
+
+const { data } = Astro.props;
+---
+
+<MainLayout title={`${data.name} System Map`}>
+  <main class="px-6 py-12 mx-auto max-w-6xl">
+    <MapGuide />
+    <MapsNav />
+    <header class="space-y-5 max-w-3xl">
+      <p class="text-sm font-semibold tracking-wide text-sky-700 uppercase">
+        Local CoC System Map
+      </p>
+
+      <h1 class="text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">
+        {data.name}
+      </h1>
+
+      {data.summary && (
+        <p class="text-lg leading-8 text-slate-700">
+          {data.summary}
+        </p>
+      )}
+    </header>
+
+
+    {data.metrics && data.metrics.length > 0 && (
+      <section class="mt-12" aria-labelledby="metrics-heading">
+        <div class="mb-6 max-w-3xl">
+          <h2 id="metrics-heading" class="text-2xl font-bold text-slate-950">
+            System snapshot
+          </h2>
+          <p class="mt-2 text-slate-700">
+            A few headline indicators to help frame this local system before reading the pathway.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          {data.metrics.map((metric) => (
+            <article class="p-5 bg-white rounded-2xl border shadow-sm border-slate-200">
+              <p class="text-sm font-medium text-slate-600">{metric.label}</p>
+              <p class="mt-2 text-3xl font-bold text-slate-950">{metric.value}</p>
+              {metric.note && (
+                <p class="mt-2 text-sm leading-6 text-slate-600">{metric.note}</p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {data.stages && data.stages.length > 0 && (
+      <section class="mt-16" aria-labelledby="pathway-heading">
+        <div class="mb-8 max-w-3xl">
+          <p class="text-sm font-semibold tracking-wide text-sky-700 uppercase">
+            Youth pathway
+          </p>
+          <h2 id="pathway-heading" class="mt-2 text-2xl font-bold text-slate-950">
+            What it looks like to move through the system
+          </h2>
+          <p class="mt-2 text-slate-700">
+            This pathway shows the major steps, handoffs, and friction points a young person may encounter while seeking housing support.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          {data.stages.map((stage, index) => (
+            <article class="p-6 rounded-3xl border border-slate-200 bg-slate-50">
+              <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div class="max-w-3xl">
+                  <p class="text-sm font-semibold text-sky-700">
+                    Step {index + 1}
+                  </p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-950">
+                    {stage.title}
+                  </h3>
+                  {stage.description && (
+                    <p class="mt-2 leading-7 text-slate-700">
+                      {stage.description}
+                    </p>
+                  )}
+                </div>
+
+                {stage.label && (
+                  <span class="inline-flex px-3 py-1 text-sm font-medium bg-white rounded-full ring-1 text-slate-700 ring-slate-200">
+                    {stage.label}
+                  </span>
+                )}
+              </div>
+
+              {stage.friction && stage.friction.length > 0 && (
+                <div class="p-4 mt-5 bg-white rounded-2xl ring-1 ring-slate-200">
+                  <h4 class="text-sm font-bold text-slate-950">Friction points</h4>
+                  <ul class="pl-5 mt-2 space-y-1 text-sm leading-6 list-disc text-slate-700">
+                    {stage.friction.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {data.priorities && data.priorities.length > 0 && (
+      <section class="mt-16" aria-labelledby="priorities-heading">
+        <div class="mb-6 max-w-3xl">
+          <p class="text-sm font-semibold tracking-wide text-sky-700 uppercase">
+            Policy and system opportunities
+          </p>
+          <h2 id="priorities-heading" class="mt-2 text-2xl font-bold text-slate-950">
+            What this system needs next
+          </h2>
+          <p class="mt-2 text-slate-700">
+            These priorities translate the system map into action-oriented opportunities for providers, funders, agencies, and policymakers.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          {data.priorities.map((priority) => (
+            <article class="p-5 bg-white rounded-2xl border shadow-sm border-slate-200">
+              <h3 class="text-lg font-bold text-slate-950">{priority.title}</h3>
+              {priority.description && (
+                <p class="mt-2 leading-7 text-slate-700">
+                  {priority.description}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</MainLayout> -->
+
